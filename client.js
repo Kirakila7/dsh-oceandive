@@ -1,5 +1,5 @@
 /**
- * Skydive-lite — Client half.
+ * OceanDive — Client half.
  *
  * A lazy browser module registered by the DSH Web module loader (same format as
  * the decoration template: `window.__ModuleLoader__.load({ id, factory })`).
@@ -8,7 +8,7 @@
  *
  * - reads Computer Use state from the Host's read-only `pluginInventory/list`
  *   Remote (no session-log writes, no polling);
- * - "Insert Skydive prompt" fills or appends a localized start prompt through
+ * - "Insert OceanDive prompt" fills or appends a localized start prompt through
  *   the composer dock's standard `inputActions` (the user adds the task and
  *   sends it with Enter);
  * - "Stop" cancels the running turn through the session-scoped `sessions`
@@ -19,21 +19,21 @@
  */
 
 window.__ModuleLoader__.load({
-  id: 'dsh-skydive-lite',
+  id: 'dsh-oceandive',
   factory(require) {
     const React = require('react')
     const h = React.createElement
 
-    const NS = 'skydive'
+    const NS = 'oceandive'
     const SLOT = 'conversation.composer.dock'
-    const ENTRY_ID = 'skydive-lite'
+    const ENTRY_ID = 'oceandive'
     const CUA_CORE_PACKAGE = '@deepseek-ai/dsh-cua'
     const CUA_PROVIDER_PACKAGES = ['@deepseek-ai/dsh-cua-windows', '@deepseek-ai/dsh-cua-macos']
 
     // Prompt template mirrors lib/policy.js PROMPT_START.en/zh; keep both in sync.
     const EN = {
-      'bar.title': 'Skydive-lite',
-      'bar.label': 'Skydive-lite controls',
+      'bar.title': 'OceanDive',
+      'bar.label': 'OceanDive controls',
       'bar.cua.loading': 'Checking CUA…',
       'bar.cua.on': 'Computer Use on',
       'bar.cua.off': 'Computer Use off',
@@ -43,14 +43,14 @@ window.__ModuleLoader__.load({
       'bar.cua.unavailable': 'Computer Use unavailable',
       'bar.running': 'Running',
       'bar.idle': 'Idle',
-      'bar.insert': 'Insert Skydive prompt',
+      'bar.insert': 'Insert OceanDive prompt',
       'bar.stop': 'Stop',
       'bar.stopping': 'Stopping…',
       'bar.expand': 'Details',
       'bar.collapse': 'Hide',
       'bar.refresh': 'Refresh',
       'bar.close': 'Close',
-      'panel.title': 'Skydive-lite controls',
+      'panel.title': 'OceanDive controls',
       'panel.cua': 'Computer Use',
       'panel.session': 'Session',
       'panel.howTo': 'How to start',
@@ -64,7 +64,7 @@ window.__ModuleLoader__.load({
       'panel.help.unavailable': 'Computer Use is disabled or unsupported in this profile. Check the Computer use row under Plugins.',
       'panel.step1': 'Turn on Computer Use in Plugins → Built-in plugin settings → Computer use; on Windows keep the desktop unlocked.',
       'panel.step1On': 'Computer Use is on — no setup needed.',
-      'panel.step2': 'Click “Insert Skydive prompt”, replace the task placeholder, and press Enter.',
+      'panel.step2': 'Click “Insert OceanDive prompt”, replace the task placeholder, and press Enter.',
       'panel.step3': 'Watch the first app prompt and allow the app; the model narrates and asks before high-risk actions.',
       'panel.voice': 'Voice is optional: use the Voice input plugin if enabled, OS dictation, or just type. The model receives text.',
       'panel.rule1': 'Uses DSH Computer Use only; every app needs your Allow in the DSH prompt.',
@@ -79,12 +79,12 @@ window.__ModuleLoader__.load({
       'panel.insertDone': 'Prompt inserted into the composer. Add your task and press Enter.',
       'panel.insertAppended': 'Prompt appended to your draft. Add your task and press Enter.',
       'panel.insertFailed': 'Could not edit the draft. Click the composer and try again.',
-      'prompt.start': 'Skydive-lite: please call skydive_begin first, then use DSH\'s built-in Computer Use tools to do the task below. Report briefly every few actions. Ask me before sending, submitting, deleting, paying, or changing permissions. Stop at once when I say stop. If Computer Use is not ready, tell me the enable steps instead of attempting desktop actions.\n\nTask: ',
+      'prompt.start': 'OceanDive: please call oceandive_begin first, then use DSH\'s built-in Computer Use tools to do the task below. Report briefly every few actions. Ask me before sending, submitting, deleting, paying, or changing permissions. Stop at once when I say stop. If Computer Use is not ready, tell me the enable steps instead of attempting desktop actions.\n\nTask: ',
     }
 
     const ZH = {
-      'bar.title': 'Skydive-lite',
-      'bar.label': 'Skydive-lite 控制条',
+      'bar.title': 'OceanDive',
+      'bar.label': 'OceanDive 控制条',
       'bar.cua.loading': '正在检查 CUA…',
       'bar.cua.on': 'Computer Use 已开启',
       'bar.cua.off': 'Computer Use 未开启',
@@ -94,14 +94,14 @@ window.__ModuleLoader__.load({
       'bar.cua.unavailable': 'Computer Use 不可用',
       'bar.running': '运行中',
       'bar.idle': '空闲',
-      'bar.insert': '填入 Skydive 指令',
+      'bar.insert': '填入 OceanDive 指令',
       'bar.stop': '停止',
       'bar.stopping': '正在停止…',
       'bar.expand': '详情',
       'bar.collapse': '收起',
       'bar.refresh': '刷新',
       'bar.close': '关闭',
-      'panel.title': 'Skydive-lite 控制面板',
+      'panel.title': 'OceanDive 控制面板',
       'panel.cua': 'Computer Use',
       'panel.session': '当前会话',
       'panel.howTo': '怎么开始',
@@ -115,7 +115,7 @@ window.__ModuleLoader__.load({
       'panel.help.unavailable': '此 profile 中 Computer Use 被禁用或不受支持。请到 Plugins 页查看 Computer use 一行。',
       'panel.step1': '在 Plugins → Built-in plugin settings → Computer use 开启 Computer Use；Windows 上保持桌面解锁。',
       'panel.step1On': 'Computer Use 已开启，无需额外设置。',
-      'panel.step2': '点“填入 Skydive 指令”，把「任务：」后面补成你要做的事，然后按 Enter 发送。',
+      'panel.step2': '点“填入 OceanDive 指令”，把「任务：」后面补成你要做的事，然后按 Enter 发送。',
       'panel.step3': '留意第一次的应用授权弹窗并允许；模型会边做边汇报，高风险动作前先问你。',
       'panel.voice': '语音可选：启用了 Voice input 插件就用它，或用系统听写，或直接打字；模型收到的始终是文字。',
       'panel.rule1': '只用 DSH 内置 Computer Use；每个应用都要你在 DSH 弹窗里允许。',
@@ -130,7 +130,7 @@ window.__ModuleLoader__.load({
       'panel.insertDone': '已填入输入框，补充任务后按 Enter 发送。',
       'panel.insertAppended': '已追加到当前草稿，补充任务后按 Enter 发送。',
       'panel.insertFailed': '无法写入输入框，请点一下输入框后重试。',
-      'prompt.start': 'Skydive-lite：请先调用 skydive_begin 记录本次任务，然后使用 DSH 内置的 Computer Use 工具完成下面的任务。每完成几步简要汇报一次；涉及发送、提交、删除、支付或修改权限前先停下来问我；我说“停”就立即停止。如果 Computer Use 还没就绪，请告诉我如何开启，不要尝试操作桌面。\n\n任务：',
+      'prompt.start': 'OceanDive：请先调用 oceandive_begin 记录本次任务，然后使用 DSH 内置的 Computer Use 工具完成下面的任务。每完成几步简要汇报一次；涉及发送、提交、删除、支付或修改权限前先停下来问我；我说“停”就立即停止。如果 Computer Use 还没就绪，请告诉我如何开启，不要尝试操作桌面。\n\n任务：',
     }
 
     const HELP_KEY = {
@@ -144,46 +144,46 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = `
-.skydive-lite { width: 100%; min-width: 0; color: var(--dsw-alias-label-primary); font-size: 12px; line-height: 1.45; }
-.skydive-lite *, .skydive-lite *::before, .skydive-lite *::after { box-sizing: border-box; }
-.skydive-lite-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 4px 2px 0; min-height: 28px; }
-.skydive-lite-brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--dsw-alias-label-primary); white-space: nowrap; }
-.skydive-lite-logo { display: inline-flex; width: 16px; height: 16px; flex: none; color: var(--dsw-alias-brand-primary); }
-.skydive-lite-logo svg { width: 16px; height: 16px; display: block; }
-.skydive-lite-chip { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: var(--dsw-alias-label-secondary); white-space: nowrap; }
-.skydive-lite-dot { width: 7px; height: 7px; border-radius: 999px; flex: none; background: var(--dsw-alias-state-idle-primary); }
-.skydive-lite-dot[data-state="on"] { background: var(--dsw-alias-state-success-primary); }
-.skydive-lite-dot[data-state="starting"] { background: var(--dsw-alias-state-warn-primary); }
-.skydive-lite-dot[data-state="error"] { background: var(--dsw-alias-state-error-primary); }
-.skydive-lite-dot[data-state="running"] { background: var(--dsw-alias-brand-primary); }
-.skydive-lite-spacer { flex: 1 1 auto; min-width: 0; }
-.skydive-lite-btn { appearance: none; border: 1px solid var(--dsw-alias-border-l1); background: transparent; color: var(--dsw-alias-label-primary); border-radius: 8px; padding: 4px 9px; height: 26px; font: inherit; font-size: 12px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
-.skydive-lite-btn:hover { background: var(--dsw-alias-bg-layer-2); }
-.skydive-lite-btn:active { background: var(--dsw-alias-bg-layer-1); }
-.skydive-lite-btn:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
-.skydive-lite-btn[disabled] { opacity: 0.55; cursor: default; }
-.skydive-lite-btn[disabled]:hover { background: transparent; }
-.skydive-lite-btn--primary { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-brand-primary); }
-.skydive-lite-btn--danger { border-color: var(--dsw-alias-state-error-primary); color: var(--dsw-alias-state-error-primary); }
-.skydive-lite-panel { margin-top: 8px; padding: 10px 12px 8px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 12px; background: var(--dsw-alias-bg-layer-1); }
-.skydive-lite-panel-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-.skydive-lite-panel-title { font-size: 13px; font-weight: 600; }
-.skydive-lite-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 10px; align-items: start; padding: 7px 0; border-top: 1px solid var(--dsw-alias-border-l1); }
-.skydive-lite-panel-head + .skydive-lite-row { border-top: 0; }
-.skydive-lite-label { color: var(--dsw-alias-label-secondary); font-size: 12px; padding-top: 1px; }
-.skydive-lite-value { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
-.skydive-lite-value-head { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-.skydive-lite-text { overflow-wrap: anywhere; }
-.skydive-lite-muted { color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; margin: 0; }
-.skydive-lite-note { font-size: 11.5px; }
-.skydive-lite-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
-.skydive-lite-steps li { margin: 0; }
-.skydive-lite-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.skydive-lite-notice { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--dsw-alias-border-l1); color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
-.skydive-lite-notice[data-kind="success"] { color: var(--dsw-alias-state-success-primary); }
-.skydive-lite-notice[data-kind="error"] { color: var(--dsw-alias-state-error-primary); }
+.oceandive { width: 100%; min-width: 0; color: var(--dsw-alias-label-primary); font-size: 12px; line-height: 1.45; }
+.oceandive *, .oceandive *::before, .oceandive *::after { box-sizing: border-box; }
+.oceandive-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 4px 2px 0; min-height: 28px; }
+.oceandive-brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--dsw-alias-label-primary); white-space: nowrap; }
+.oceandive-logo { display: inline-flex; width: 16px; height: 16px; flex: none; color: var(--dsw-alias-brand-primary); }
+.oceandive-logo svg { width: 16px; height: 16px; display: block; }
+.oceandive-chip { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: var(--dsw-alias-label-secondary); white-space: nowrap; }
+.oceandive-dot { width: 7px; height: 7px; border-radius: 999px; flex: none; background: var(--dsw-alias-state-idle-primary); }
+.oceandive-dot[data-state="on"] { background: var(--dsw-alias-state-success-primary); }
+.oceandive-dot[data-state="starting"] { background: var(--dsw-alias-state-warn-primary); }
+.oceandive-dot[data-state="error"] { background: var(--dsw-alias-state-error-primary); }
+.oceandive-dot[data-state="running"] { background: var(--dsw-alias-brand-primary); }
+.oceandive-spacer { flex: 1 1 auto; min-width: 0; }
+.oceandive-btn { appearance: none; border: 1px solid var(--dsw-alias-border-l1); background: transparent; color: var(--dsw-alias-label-primary); border-radius: 8px; padding: 4px 9px; height: 26px; font: inherit; font-size: 12px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+.oceandive-btn:hover { background: var(--dsw-alias-bg-layer-2); }
+.oceandive-btn:active { background: var(--dsw-alias-bg-layer-1); }
+.oceandive-btn:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
+.oceandive-btn[disabled] { opacity: 0.55; cursor: default; }
+.oceandive-btn[disabled]:hover { background: transparent; }
+.oceandive-btn--primary { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-brand-primary); }
+.oceandive-btn--danger { border-color: var(--dsw-alias-state-error-primary); color: var(--dsw-alias-state-error-primary); }
+.oceandive-panel { margin-top: 8px; padding: 10px 12px 8px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 12px; background: var(--dsw-alias-bg-layer-1); }
+.oceandive-panel-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.oceandive-panel-title { font-size: 13px; font-weight: 600; }
+.oceandive-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 10px; align-items: start; padding: 7px 0; border-top: 1px solid var(--dsw-alias-border-l1); }
+.oceandive-panel-head + .oceandive-row { border-top: 0; }
+.oceandive-label { color: var(--dsw-alias-label-secondary); font-size: 12px; padding-top: 1px; }
+.oceandive-value { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.oceandive-value-head { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.oceandive-text { overflow-wrap: anywhere; }
+.oceandive-muted { color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; margin: 0; }
+.oceandive-note { font-size: 11.5px; }
+.oceandive-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
+.oceandive-steps li { margin: 0; }
+.oceandive-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.oceandive-notice { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--dsw-alias-border-l1); color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.oceandive-notice[data-kind="success"] { color: var(--dsw-alias-state-success-primary); }
+.oceandive-notice[data-kind="error"] { color: var(--dsw-alias-state-error-primary); }
 @media (max-width: 560px) {
-  .skydive-lite-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .oceandive-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 `
 
@@ -223,20 +223,21 @@ window.__ModuleLoader__.load({
     // one plugin instance, so the slot registration and the component share it.
     let runtimeCtx = null
 
-    /** Inline logo for the bar: parachute canopy carrying a cursor. */
+    /** Inline logo for the bar: ocean wave crest above a diving cursor. */
     const LOGO = h('svg', { viewBox: '0 0 36 36', 'aria-hidden': true, focusable: 'false' },
-      h('path', { d: 'M5.5 14C8.5 4 27.5 4 30.5 14C27.5 10.5 23 10 18 10C13 10 8.5 10.5 5.5 14Z', fill: 'currentColor', opacity: 0.92 }),
-      h('path', { d: 'M10.6 13.6L16.8 19.8M25.4 13.6L19.8 19.8', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', fill: 'none', opacity: 0.65 }),
-      h('path', { d: 'M16.6 18.4L16.6 28.6L19.5 26L21.7 30.2L24 29L21.8 24.8L25.5 24.4Z', fill: 'currentColor' }),
+      h('path', { d: 'M4.5 13.5C8.5 7.5 14.5 7 18.5 10.5C22.5 14 27.5 13.5 31.5 9.5C29.5 15.5 23.5 18 18 14.5C13.5 11.7 8.5 12.2 4.5 13.5Z', fill: 'currentColor', opacity: 0.92 }),
+      h('path', { d: 'M16.6 17.6L16.6 27.8L19.5 25.2L21.7 29.4L24 28.2L21.8 24L25.5 23.6Z', fill: 'currentColor' }),
+      h('circle', { cx: 9.2, cy: 23.2, r: 1.7, fill: 'currentColor', opacity: 0.65 }),
+      h('circle', { cx: 28.2, cy: 19.6, r: 1.3, fill: 'currentColor', opacity: 0.55 }),
     )
 
-    function SkydiveBar(props) {
+    function OceanDiveBar(props) {
       const { t, sessionId, useSession, useInput, inputActions, useAccess } = props
       const tr = typeof t === 'function' ? t : (key) => EN[key] || ZH[key] || key
 
       // Standard conversation-session props: running state, draft, stop access.
       const running = useSession((snapshot) => snapshot.running)
-      // Subagent conversations keep the composer; Skydive-lite is for the main
+      // Subagent conversations keep the composer; OceanDive is for the main
       // conversation only, so its bar renders nothing there.
       const isSubagent = useSession((snapshot) => snapshot.subagent !== null)
       const draft = useInput((snapshot) => snapshot.draft)
@@ -392,91 +393,91 @@ window.__ModuleLoader__.load({
         disabled: busy || !canCancel,
       }, busyAction === 'stop' ? tr('bar.stopping') : tr('bar.stop'))
 
-      const bar = h('div', { className: 'skydive-lite-bar', role: 'group', 'aria-label': tr('bar.label') },
-        h('span', { className: 'skydive-lite-brand' },
-          h('span', { className: 'skydive-lite-logo' }, LOGO),
+      const bar = h('div', { className: 'oceandive-bar', role: 'group', 'aria-label': tr('bar.label') },
+        h('span', { className: 'oceandive-brand' },
+          h('span', { className: 'oceandive-logo' }, LOGO),
           h('span', null, tr('bar.title')),
         ),
-        h('span', { className: 'skydive-lite-chip', 'data-state': cua.state, title: cuaHelp },
-          h('span', { className: 'skydive-lite-dot', 'data-state': cua.state, 'aria-hidden': true }),
+        h('span', { className: 'oceandive-chip', 'data-state': cua.state, title: cuaHelp },
+          h('span', { className: 'oceandive-dot', 'data-state': cua.state, 'aria-hidden': true }),
           h('span', null, tr(stateKey)),
         ),
-        running ? h('span', { className: 'skydive-lite-chip' },
-          h('span', { className: 'skydive-lite-dot', 'data-state': 'running', 'aria-hidden': true }),
+        running ? h('span', { className: 'oceandive-chip' },
+          h('span', { className: 'oceandive-dot', 'data-state': 'running', 'aria-hidden': true }),
           h('span', null, tr('bar.running')),
         ) : null,
-        h('span', { className: 'skydive-lite-spacer' }),
-        running && canCancel ? stopButton('skydive-lite-btn skydive-lite-btn--danger') : null,
+        h('span', { className: 'oceandive-spacer' }),
+        running && canCancel ? stopButton('oceandive-btn oceandive-btn--danger') : null,
         h('button', {
           type: 'button',
-          className: 'skydive-lite-btn skydive-lite-btn--primary',
+          className: 'oceandive-btn oceandive-btn--primary',
           onClick: insertPrompt,
         }, tr('bar.insert')),
         h('button', {
           type: 'button',
           ref: toggleRef,
-          className: 'skydive-lite-btn',
+          className: 'oceandive-btn',
           'aria-expanded': open,
           onClick: () => setOpen((value) => !value),
         }, tr(open ? 'bar.collapse' : 'bar.expand')),
       )
 
       const panel = open ? h('div', {
-        className: 'skydive-lite-panel',
+        className: 'oceandive-panel',
         role: 'region',
         'aria-label': tr('panel.title'),
       },
-        h('div', { className: 'skydive-lite-panel-head' },
-          h('span', { className: 'skydive-lite-panel-title' }, tr('panel.title')),
-          h('span', { className: 'skydive-lite-spacer' }),
+        h('div', { className: 'oceandive-panel-head' },
+          h('span', { className: 'oceandive-panel-title' }, tr('panel.title')),
+          h('span', { className: 'oceandive-spacer' }),
           h('button', {
             type: 'button',
-            className: 'skydive-lite-btn',
+            className: 'oceandive-btn',
             onClick: () => { void loadCua(true) },
             disabled: cua.state === 'loading' || busy,
           }, tr('bar.refresh')),
           h('button', {
             type: 'button',
-            className: 'skydive-lite-btn',
+            className: 'oceandive-btn',
             onClick: closePanel,
           }, tr('bar.close')),
         ),
-        h('div', { className: 'skydive-lite-row' },
-          h('span', { className: 'skydive-lite-label' }, tr('panel.cua')),
-          h('div', { className: 'skydive-lite-value' },
-            h('span', { className: 'skydive-lite-value-head' },
-              h('span', { className: 'skydive-lite-dot', 'data-state': cua.state, 'aria-hidden': true }),
-              h('span', { className: 'skydive-lite-text' }, tr(stateKey)),
+        h('div', { className: 'oceandive-row' },
+          h('span', { className: 'oceandive-label' }, tr('panel.cua')),
+          h('div', { className: 'oceandive-value' },
+            h('span', { className: 'oceandive-value-head' },
+              h('span', { className: 'oceandive-dot', 'data-state': cua.state, 'aria-hidden': true }),
+              h('span', { className: 'oceandive-text' }, tr(stateKey)),
             ),
-            h('p', { className: 'skydive-lite-muted' }, cuaHelp),
+            h('p', { className: 'oceandive-muted' }, cuaHelp),
           ),
         ),
-        h('div', { className: 'skydive-lite-row' },
-          h('span', { className: 'skydive-lite-label' }, tr('panel.session')),
-          h('div', { className: 'skydive-lite-value' },
-            h('span', { className: 'skydive-lite-text' }, tr(running ? 'bar.running' : 'bar.idle')),
-            h('p', { className: 'skydive-lite-muted' }, tr(running ? 'panel.stopHint' : 'panel.idleHint')),
+        h('div', { className: 'oceandive-row' },
+          h('span', { className: 'oceandive-label' }, tr('panel.session')),
+          h('div', { className: 'oceandive-value' },
+            h('span', { className: 'oceandive-text' }, tr(running ? 'bar.running' : 'bar.idle')),
+            h('p', { className: 'oceandive-muted' }, tr(running ? 'panel.stopHint' : 'panel.idleHint')),
             running
               ? (canCancel
-                ? stopButton('skydive-lite-btn skydive-lite-btn--danger')
-                : h('p', { className: 'skydive-lite-muted' }, tr('panel.stopUnavailable')))
+                ? stopButton('oceandive-btn oceandive-btn--danger')
+                : h('p', { className: 'oceandive-muted' }, tr('panel.stopUnavailable')))
               : null,
           ),
         ),
-        h('div', { className: 'skydive-lite-row' },
-          h('span', { className: 'skydive-lite-label' }, tr('panel.howTo')),
-          h('div', { className: 'skydive-lite-value' },
-            h('ol', { className: 'skydive-lite-steps' },
+        h('div', { className: 'oceandive-row' },
+          h('span', { className: 'oceandive-label' }, tr('panel.howTo')),
+          h('div', { className: 'oceandive-value' },
+            h('ol', { className: 'oceandive-steps' },
               h('li', null, tr(cua.state === 'on' ? 'panel.step1On' : 'panel.step1')),
               h('li', null, tr('panel.step2')),
               h('li', null, tr('panel.step3')),
             ),
-            h('p', { className: 'skydive-lite-muted skydive-lite-note' }, tr('panel.voice')),
+            h('p', { className: 'oceandive-muted oceandive-note' }, tr('panel.voice')),
           ),
         ),
-        h('div', { className: 'skydive-lite-row' },
-          h('span', { className: 'skydive-lite-label' }, tr('panel.rulesTitle')),
-          h('ul', { className: 'skydive-lite-steps skydive-lite-value' },
+        h('div', { className: 'oceandive-row' },
+          h('span', { className: 'oceandive-label' }, tr('panel.rulesTitle')),
+          h('ul', { className: 'oceandive-steps oceandive-value' },
             h('li', null, tr('panel.rule1')),
             h('li', null, tr('panel.rule2')),
             h('li', null, tr('panel.rule3')),
@@ -488,34 +489,34 @@ window.__ModuleLoader__.load({
       // Notices sit outside the collapsible panel so feedback for an action
       // taken from the collapsed bar ("Insert", "Stop") is still visible.
       const noticeView = notice ? h('p', {
-        className: 'skydive-lite-notice',
+        className: 'oceandive-notice',
         'data-kind': notice.kind,
         role: 'status',
         'aria-live': 'polite',
       }, tr(notice.key)) : null
 
-      return h('div', { className: 'skydive-lite' }, h('style', null, CSS), bar, panel, noticeView)
+      return h('div', { className: 'oceandive' }, h('style', null, CSS), bar, panel, noticeView)
     }
 
     // Test seam: pure helpers and dictionaries are reachable from `node --test`
     // without rendering React; nothing reads these at runtime.
-    SkydiveBar.classifyCua = classifyCua
-    SkydiveBar.dictionaries = { en: EN, zh: ZH }
-    SkydiveBar.slot = SLOT
-    SkydiveBar.entryId = ENTRY_ID
-    SkydiveBar.localeNamespace = NS
+    OceanDiveBar.classifyCua = classifyCua
+    OceanDiveBar.dictionaries = { en: EN, zh: ZH }
+    OceanDiveBar.slot = SLOT
+    OceanDiveBar.entryId = ENTRY_ID
+    OceanDiveBar.localeNamespace = NS
 
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
         runtimeCtx = ctx
-        ctx.effect(() => ctx.locale.register(NS, { en: EN, zh: ZH }), 'skydive-lite: locale')
+        ctx.effect(() => ctx.locale.register(NS, { en: EN, zh: ZH }), 'oceandive: locale')
         ctx.slots.inject(SLOT, () => ctx.slots.register({
           name: SLOT,
           id: ENTRY_ID,
           order: 20,
           locale: NS,
-        }, SkydiveBar))
+        }, OceanDiveBar))
       },
     }
   },

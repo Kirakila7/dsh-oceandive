@@ -87,8 +87,8 @@ test('RunStore counts operations only inside an active run', () => {
 
 test('computeStatus reports a disabled Computer Use with enable steps', () => {
   const status = computeStatus(fakeCtx(), AGENT, EMPTY_RUNS, { platform: 'win32' })
-  assert.equal(status.mode, 'skydive-lite')
-  assert.equal(status.version, '0.1.0')
+  assert.equal(status.mode, 'oceandive')
+  assert.equal(status.version, '0.2.0')
   assert.equal(status.ready, false)
   assert.equal(status.cua.enabled, false)
   assert.equal(status.cua.provider, null)
@@ -258,15 +258,15 @@ test('status, begin, and end renderers state readiness and limits honestly', () 
   assert.ok(renderStatusForModel(ready).includes('Fill the form'))
 
   const beginText = renderBeginForModel({ accepted: true, run, status: ready, rules: RULES_EN })
-  assert.ok(beginText.includes('Skydive-lite run recorded'))
+  assert.ok(beginText.includes('OceanDive run recorded'))
   assert.ok(beginText.includes('Rules for this run'))
   assert.ok(beginText.includes('Ask before high-risk actions'))
   assert.ok(beginText.includes('no continuous screen video'))
 
-  const endText = renderEndForModel({ ended: true, run: runs.end('sess-1', 'Form filled').run, message: 'Skydive run ended.' })
-  assert.ok(endText.includes('Skydive run ended.'))
+  const endText = renderEndForModel({ ended: true, run: runs.end('sess-1', 'Form filled').run, message: 'OceanDive run ended.' })
+  assert.ok(endText.includes('OceanDive run ended.'))
   assert.ok(endText.includes('Form filled'))
-  assert.equal(renderEndForModel({ ended: false, run: null, message: 'No Skydive run was recorded for this session.' }), 'No Skydive run was recorded for this session.')
+  assert.equal(renderEndForModel({ ended: false, run: null, message: 'No OceanDive run was recorded for this session.' }), 'No OceanDive run was recorded for this session.')
   assert.ok(runLine(null).startsWith('none'))
   assert.ok(runLine(null, 'zh').startsWith('无'))
 })
@@ -289,12 +289,12 @@ test('detectLanguage reads the locale preference when Settings exposes it', () =
   assert.equal(detectLanguage({ get: () => { throw new Error('x') } }), 'en')
 })
 
-test('/skydive handles status, guide, end, help, unknown args, and JSON in both languages', () => {
+test('/oceandive handles status, guide, end, help, unknown args, and JSON in both languages', () => {
   const runs = new RunStore(() => 1_700_000_000_000)
   const ctx = fakeCtx({ enabled: true, provider: 'dsh-cua', blocked: false, tools: ['cua_run_code'] })
   runs.begin('sess-1', { goal: 'Fill the form', target: 'Notepad' })
   const command = buildCommand({ ctx, runs })
-  assert.equal(command.name, 'skydive')
+  assert.equal(command.name, 'oceandive')
   assert.ok(command.input.hint.includes('--json'))
 
   const enStatus = command.handler({ agent: AGENT, rawInput: 'status en' })
@@ -306,7 +306,7 @@ test('/skydive handles status, guide, end, help, unknown args, and JSON in both 
 
   const zhStatus = command.handler({ agent: AGENT, rawInput: 'status zh' })
   assert.ok(zhStatus.text.includes('Computer Use：已开启'))
-  assert.ok(zhStatus.text.includes('Skydive 运行：'))
+  assert.ok(zhStatus.text.includes('OceanDive 运行：'))
   assert.ok(zhStatus.text.includes('限制：'))
 
   const json = command.handler({ agent: AGENT, rawInput: 'status en --json' })
@@ -320,12 +320,12 @@ test('/skydive handles status, guide, end, help, unknown args, and JSON in both 
   const guideZh = command.handler({ agent: AGENT, rawInput: 'guide zh' })
   assert.equal(guideZh.text, GUIDE_ZH)
   const guideJson = JSON.parse(command.handler({ agent: AGENT, rawInput: 'guide zh --json' }).text)
-  assert.equal(guideJson.skill, 'skydive-lite')
+  assert.equal(guideJson.skill, 'dsh-oceandive')
   assert.equal(guideJson.rules, GUIDE_ZH)
 
   const help = command.handler({ agent: AGENT, rawInput: 'help' })
-  assert.ok(help.text.includes('/skydive status'))
-  assert.ok(command.handler({ agent: AGENT, rawInput: 'help zh' }).text.includes('Skydive-lite 命令'))
+  assert.ok(help.text.includes('/oceandive status'))
+  assert.ok(command.handler({ agent: AGENT, rawInput: 'help zh' }).text.includes('OceanDive 命令'))
 
   const bad = command.handler({ agent: AGENT, rawInput: 'wat' })
   assert.equal(bad.kind, 'error')
@@ -334,7 +334,7 @@ test('/skydive handles status, guide, end, help, unknown args, and JSON in both 
 
   const ended = command.handler({ agent: AGENT, rawInput: 'end 完成 en' })
   assert.equal(ended.kind, 'success')
-  assert.ok(ended.text.includes('Skydive run marked ended.'))
+  assert.ok(ended.text.includes('OceanDive run marked ended.'))
   assert.ok(ended.text.includes('完成'))
   assert.equal(runs.get('sess-1').active, false)
   const endedJson = JSON.parse(command.handler({ agent: AGENT, rawInput: 'end --json' }).text)
@@ -342,10 +342,10 @@ test('/skydive handles status, guide, end, help, unknown args, and JSON in both 
   assert.equal(endedJson.run.active, false)
 
   const noRun = command.handler({ agent: { id: 'none' }, rawInput: 'end en' })
-  assert.ok(noRun.text.includes('No Skydive run is recorded'))
+  assert.ok(noRun.text.includes('No OceanDive run is recorded'))
   const noAgent = command.handler({ agent: undefined, rawInput: 'status en' })
   assert.equal(noAgent.kind, 'success')
-  assert.ok(noAgent.text.includes('Skydive run: none'))
+  assert.ok(noAgent.text.includes('OceanDive run: none'))
 })
 
 test('command render helpers localize setup and notes', () => {
@@ -357,10 +357,10 @@ test('command render helpers localize setup and notes', () => {
   assert.ok(renderCommandStatus(status, 'en').includes('Setup:'))
   assert.ok(renderCommandUsageError('zh', 'x').includes('无法识别参数'))
   assert.ok(renderCommandUsageError('en', 'x').includes('Unrecognized argument'))
-  assert.ok(renderCommandHelp('zh').includes('/skydive'))
+  assert.ok(renderCommandHelp('zh').includes('/oceandive'))
   assert.equal(renderCommandGuide('en'), RULES_EN)
   assert.equal(renderCommandGuide('zh'), GUIDE_ZH)
-  assert.ok(renderCommandEnd({ ended: false, run: null }, 'zh').includes('没有记录中的 Skydive 运行'))
+  assert.ok(renderCommandEnd({ ended: false, run: null }, 'zh').includes('没有记录中的 OceanDive 运行'))
   assert.ok(renderCommandEnd({ ended: true, run: { ...EMPTY_RUNS.begin('s', { goal: 'g' }), active: false, endedAt: 1 } }, 'zh').includes('已标记为结束'))
 })
 
@@ -383,7 +383,7 @@ test('all wire schemas stay inside the enforced JSON Schema subset', () => {
   for (const [name, schema] of [['status', statusSchema()], ['begin', beginSchema()], ['end', endSchema()]]) {
     assert.deepEqual(schemaViolations(schema), [], `${name} schema`)
   }
-  const end = { ended: false, run: null, message: 'No Skydive run was recorded for this session.' }
+  const end = { ended: false, run: null, message: 'No OceanDive run was recorded for this session.' }
   assert.equal(valueViolations(endSchema(), end).length, 0)
   assert.ok(valueViolations(endSchema(), { ended: 'no', run: null, message: 'x' }).length > 0)
   assert.ok(valueViolations(statusSchema(), { mode: 'wrong' }).length > 0)

@@ -1,7 +1,7 @@
 /**
  * Minimal fakes for Host unit tests.
  *
- * They deliberately model only the surface Skydive-lite touches (ctx.get, ctx.on,
+ * They deliberately model only the surface OceanDive touches (ctx.get, ctx.on,
  * ctx.inject, ctx.effect, and the tools/commands/skills registries), so the
  * tests can prove wiring and behaviour without booting DSH.
  */

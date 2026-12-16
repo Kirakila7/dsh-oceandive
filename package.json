@@ -1,20 +1,20 @@
 {
-  "name": "dsh-skydive-lite",
-  "version": "0.1.0",
-  "description": "A Skydive-style companion bar, agent tools, command, and skill for hands-on desktop tasks with DeepSeek Harness Computer Use.",
+  "name": "dsh-oceandive",
+  "version": "0.2.0",
+  "description": "A supervised desktop-companion bar, agent tools, command, and skill for hands-on desktop tasks with DeepSeek Harness Computer Use.",
   "type": "module",
   "scripts": {
     "test": "node --test test/host-core.test.mjs test/host-plugin.test.mjs test/client.test.mjs test/client-render.test.mjs test/manifest.test.mjs"
   },
   "license": "MIT",
   "author": "Kirakila7",
-  "homepage": "https://github.com/Kirakila7/dsh-skydive-lite#readme",
+  "homepage": "https://github.com/Kirakila7/dsh-oceandive#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Kirakila7/dsh-skydive-lite.git"
+    "url": "git+https://github.com/Kirakila7/dsh-oceandive.git"
   },
   "bugs": {
-    "url": "https://github.com/Kirakila7/dsh-skydive-lite/issues"
+    "url": "https://github.com/Kirakila7/dsh-oceandive/issues"
   },
   "keywords": [
     "deepseek-harness",
@@ -22,7 +22,7 @@
     "dsh-plugin",
     "computer-use",
     "cua",
-    "skydive",
+    "oceandive",
     "desktop-automation"
   ],
   "engines": {

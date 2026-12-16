@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 /**
- * Logic smoke test for the SkydiveBar component using a minimal hooks runtime.
+ * Logic smoke test for the OceanDiveBar component using a minimal hooks runtime.
  *
  * This is NOT a rendering or visual verification: it runs the component
  * function with useState/useEffect/useRef semantics to prove that effects,
@@ -152,8 +152,8 @@ test('bar renders, reports Computer Use from inventory, opens and closes the pan
 
   let tree = runtime.render(component, props)
   assert.equal(tree.type, 'div')
-  assert.equal(tree.props.className, 'skydive-lite')
-  assert.ok(textOf(tree).includes('Skydive-lite'))
+  assert.equal(tree.props.className, 'oceandive')
+  assert.ok(textOf(tree).includes('OceanDive'))
   await flush()
   tree = runtime.render(component, props)
   const flat = textOf(tree)
@@ -214,7 +214,7 @@ test('unknown state when the Host inventory Remote is unavailable or fails', asy
   assert.ok(textOf(tree2).includes('Computer Use unknown'))
 })
 
-test('Insert Skydive prompt replaces an empty draft and appends to a non-empty draft', async () => {
+test('Insert OceanDive prompt replaces an empty draft and appends to a non-empty draft', async () => {
   const runtime = createHooksRuntime()
   const { component } = await loadPlugin(runtime.react, { get: () => undefined })
   const calls = []
@@ -228,7 +228,7 @@ test('Insert Skydive prompt replaces an empty draft and appends to a non-empty d
   let tree = runtime.render(component, props)
   await flush()
   tree = runtime.render(component, props)
-  buttonByText(tree, 'Insert Skydive prompt').props.onClick()
+  buttonByText(tree, 'Insert OceanDive prompt').props.onClick()
   assert.equal(calls.length, 1)
   assert.equal(calls[0][0], 'setDraft')
   assert.equal(calls[0][1], component.dictionaries.en['prompt.start'])
@@ -238,10 +238,10 @@ test('Insert Skydive prompt replaces an empty draft and appends to a non-empty d
   calls.length = 0
   props = makeProps(component, { inputActions, draft: 'existing draft' })
   tree = runtime.render(component, props)
-  buttonByText(tree, 'Insert Skydive prompt').props.onClick()
+  buttonByText(tree, 'Insert OceanDive prompt').props.onClick()
   assert.equal(calls.length, 1)
   assert.equal(calls[0][0], 'insertText')
-  assert.ok(calls[0][1].startsWith('\n\nSkydive-lite: please call skydive_begin first'))
+  assert.ok(calls[0][1].startsWith('\n\nOceanDive: please call oceandive_begin first'))
   assert.deepEqual(calls[0][2], { kind: 'span', rev: 1 })
   tree = runtime.render(component, props)
   assert.ok(textOf(tree).includes('Prompt appended to your draft'))
@@ -254,13 +254,13 @@ test('Insert reports failure when the composer action refuses or is absent', asy
   let tree = runtime.render(component, props)
   await flush()
   tree = runtime.render(component, props)
-  buttonByText(tree, 'Insert Skydive prompt').props.onClick()
+  buttonByText(tree, 'Insert OceanDive prompt').props.onClick()
   tree = runtime.render(component, props)
   assert.ok(textOf(tree).includes('Could not edit the draft'))
 
   props = makeProps(component, { inputActions: { setDraft: () => { throw new Error('locked') } } })
   tree = runtime.render(component, props)
-  buttonByText(tree, 'Insert Skydive prompt').props.onClick()
+  buttonByText(tree, 'Insert OceanDive prompt').props.onClick()
   tree = runtime.render(component, props)
   assert.ok(textOf(tree).includes('Could not edit the draft'))
 })
@@ -370,7 +370,7 @@ test('Chinese locale renders Chinese copy and the Chinese prompt template', asyn
   tree = runtime.render(component, props)
   assert.ok(textOf(tree).includes('安全约定'))
   assert.ok(textOf(tree).includes('怎么开始'))
-  buttonByText(tree, '填入 Skydive 指令').props.onClick()
+  buttonByText(tree, '填入 OceanDive 指令').props.onClick()
   assert.equal(calls[0], component.dictionaries.zh['prompt.start'])
   tree = runtime.render(component, props)
   assert.ok(textOf(tree).includes('已填入输入框'))

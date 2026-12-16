@@ -1,11 +1,11 @@
 /**
- * Skydive-lite — Host half.
+ * OceanDive — Host half.
  *
  * Registers, with no hard dependencies so the plugin still activates when a
  * service is absent:
- * - tools: skydive_status, skydive_begin, skydive_end (ctx.tools);
- * - command: /skydive (ctx.commands);
- * - skill: skydive-lite (ctx.skills);
+ * - tools: oceandive_status, oceandive_begin, oceandive_end (ctx.tools);
+ * - command: /oceandive (ctx.commands);
+ * - skill: dsh-oceandive (ctx.skills);
  * - read-only CUA observation: cua/operation-submit and agent/disposed.
  *
  * It does not install or wrap CUA, alter authorization/logging, write the
@@ -16,10 +16,10 @@
 import { SKILL_DESCRIPTION, SKILL_WHEN_TO_USE, RULES_EN } from './lib/policy.js'
 import { buildCommand } from './lib/command.js'
 import { RunStore } from './lib/runs.js'
-import { SKILL_NAME } from './lib/constants.js'
+import { COMMAND_NAME, PLUGIN_ID, SKILL_NAME } from './lib/constants.js'
 import { buildTools } from './lib/tools.js'
 
-export const name = 'skydive-lite'
+export const name = PLUGIN_ID
 
 /** Skill definition registered at runtime; `source: 'runtime'` is required for dsh-skill loading. */
 const SKILL = {
@@ -35,7 +35,7 @@ const SKILL = {
 /** Report an optional registration failure without taking the plugin down. */
 function warn(ctx, label, error) {
   try {
-    ctx.logger?.warn?.(`skydive-lite: ${label} registration failed: ${error instanceof Error ? error.message : String(error)}`)
+    ctx.logger?.warn?.(`${PLUGIN_ID}: ${label} registration failed: ${error instanceof Error ? error.message : String(error)}`)
   } catch {
     // Logging must never break activation.
   }
@@ -81,7 +81,7 @@ export function apply(ctx) {
     try {
       scope.commands.register(buildCommand({ ctx, runs }))
     } catch (error) {
-      warn(ctx, `command /${'skydive'}`, error)
+      warn(ctx, `command /${COMMAND_NAME}`, error)
     }
   })
 

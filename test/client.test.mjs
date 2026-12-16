@@ -7,6 +7,8 @@ import { PROMPT_START } from '../lib/policy.js'
 const CLIENT_PATH = new URL('../client.js', import.meta.url)
 const source = readFileSync(CLIENT_PATH, 'utf8')
 
+let loadSeq = 0
+
 /** Load client.js the way the Web module loader does, with a fake React. */
 async function loadClient() {
   let definition = null
@@ -17,7 +19,7 @@ async function loadClient() {
       },
     },
   }
-  await import(`${CLIENT_PATH.href}?t=${Date.now()}`)
+  await import(`${CLIENT_PATH.href}?t=${Date.now()}-${++loadSeq}`)
   assert.ok(definition, 'client.js registered a module with window.__ModuleLoader__')
   const react = {
     createElement: (type, props, ...children) => ({ type, props: props ?? {}, children }),
@@ -34,7 +36,7 @@ async function loadClient() {
 
 test('client module registers as the package id and returns a lazy slot plugin', async () => {
   const { definition, plugin } = await loadClient()
-  assert.equal(definition.id, 'dsh-skydive-lite')
+  assert.equal(definition.id, 'dsh-oceandive')
   assert.deepEqual(plugin.inject, ['slots', 'locale'])
   assert.equal(typeof plugin.apply, 'function')
 })
@@ -75,20 +77,20 @@ test('apply registers the locale dictionary and the composer dock entry with the
   assert.equal(calls.registered.length, 1)
   const { options, component } = calls.registered[0]
   assert.equal(options.name, 'conversation.composer.dock')
-  assert.equal(options.id, 'skydive-lite')
+  assert.equal(options.id, 'oceandive')
   assert.equal(options.order, 20)
-  assert.equal(options.locale, 'skydive')
+  assert.equal(options.locale, 'oceandive')
   assert.equal(typeof component, 'function')
 
   assert.equal(calls.locale.length, 1)
-  assert.equal(calls.locale[0].ns, 'skydive')
+  assert.equal(calls.locale[0].ns, 'oceandive')
   assert.deepEqual(Object.keys(calls.locale[0].dictionaries).sort(), ['en', 'zh'])
-  assert.ok(calls.effects.some((label) => label === 'skydive-lite: locale'))
+  assert.ok(calls.effects.some((label) => label === 'oceandive: locale'))
 
   // Component statics used by the unit tests and future adapters.
   assert.equal(component.slot, 'conversation.composer.dock')
-  assert.equal(component.entryId, 'skydive-lite')
-  assert.equal(component.localeNamespace, 'skydive')
+  assert.equal(component.entryId, 'oceandive')
+  assert.equal(component.localeNamespace, 'oceandive')
   const { en, zh } = component.dictionaries
   assert.deepEqual(Object.keys(en).sort(), Object.keys(zh).sort(), 'en and zh dictionaries have the same keys')
   for (const [key, value] of Object.entries(en)) assert.ok(typeof value === 'string' && value.length > 0, `en.${key}`)
@@ -191,7 +193,7 @@ test('client source uses only allowed theme tokens, real slot props, and no DOM/
     for (const selector of match[1].split(',')) {
       const trimmed = selector.trim()
       if (trimmed.length === 0 || trimmed.startsWith('@')) continue
-      assert.ok(trimmed.startsWith('.skydive-lite'), `unprefixed selector: ${trimmed}`)
+      assert.ok(trimmed.startsWith('.oceandive'), `unprefixed selector: ${trimmed}`)
     }
   }
   // No DOM writes outside the component, no other plugin's DOM, no Host HTML page.

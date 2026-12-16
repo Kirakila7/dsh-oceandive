@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Skydive-lite",
-    "description": "Adds a Skydive-lite bar under the composer and Skydive tools for hands-on desktop tasks with DSH Computer Use. The bar shows whether Computer Use is on, inserts a start prompt into the composer, and stops the running turn. Enable Computer Use in Plugins → Built-in plugin settings → Computer use, then click Insert Skydive prompt, add your task, and press Enter (type it or use optional voice input). Skydive-lite rules require the model to work only through DSH CUA: each app needs your Allow, operations are logged, and it asks before sending, deleting, paying, or changing permissions. Turn-based screenshots and accessibility trees only — no continuous screen video or live audio. /skydive shows status; /skydive-lite loads the rules.",
+    "title": "OceanDive",
+    "description": "Adds an OceanDive bar under the composer and OceanDive tools for supervised desktop tasks with DSH Computer Use. The bar shows whether Computer Use is on, inserts a start prompt into the composer, and stops the running turn. Enable Computer Use in Plugins → Built-in plugin settings → Computer use, then click Insert OceanDive prompt, add your task, and press Enter (type it or use optional voice input). OceanDive rules require the model to work only through DSH CUA: each app needs your Allow, operations are logged, and it asks before sending, deleting, paying, or changing permissions. Turn-based screenshots and accessibility trees only — no continuous screen video or live audio. /oceandive shows status; /dsh-oceandive loads the rules.",
     "detail": "docs/DETAIL.md"
   }
 }

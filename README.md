@@ -1,8 +1,8 @@
-# dsh-skydive-lite
+# dsh-oceandive
 
-**A Skydive-style companion for DeepSeek Harness Computer Use.** It adds a bar under the composer, three agent tools, a `/skydive` command, and a `skydive-lite` skill so you can hand DSH a desktop task, watch it work through DSH's built-in Computer Use, and stop it at any time.
+**A supervised desktop-companion workflow for DeepSeek Harness Computer Use.** OceanDive adds a status bar under the composer, three agent tools, an `/oceandive` command, and a `dsh-oceandive` skill so you can hand DSH a desktop task, watch it work through DSH's built-in Computer Use, and stop it at any time.
 
-This is a **turn-based** workflow inside DSH. It is not a continuous screen-video/live-audio agent: DSH Computer Use reads screenshots and accessibility trees on demand, and every operation goes through DSH's own per-app consent and logging.
+This is a **turn-based** workflow inside DSH. It is not a continuous screen-video / live full-duplex audio agent: DSH Computer Use reads screenshots and accessibility trees on demand, and every operation goes through DSH's own per-app consent and logging.
 
 [中文](README.zh.md)
 
@@ -10,12 +10,12 @@ This is a **turn-based** workflow inside DSH. It is not a continuous screen-vide
 
 | Surface | What it does |
 | --- | --- |
-| Composer dock bar | Shows whether Computer Use is on, inserts a ready-to-edit Skydive prompt into the composer, and stops the running turn. |
-| `skydive_status` | Reports whether Computer Use is ready, which provider is active, and the current run summary. |
-| `skydive_begin` | Records a run goal and returns the Skydive operating rules to the model. |
-| `skydive_end` | Ends the run with a one-line summary. |
-| `/skydive` | `status`, `guide`, `end`, `help`; optional `en`/`zh` and `--json`. |
-| `skydive-lite` skill | The same rules, loadable by the model or via `/skydive-lite`. |
+| Composer dock bar | Shows whether Computer Use is on, inserts a ready-to-edit OceanDive prompt into the composer, and stops the running turn. |
+| `oceandive_status` | Reports whether Computer Use is ready, which provider is active, and the current run summary. |
+| `oceandive_begin` | Records a run goal and returns the OceanDive operating rules to the model. |
+| `oceandive_end` | Ends the run with a one-line summary. |
+| `/oceandive` | `status`, `guide`, `end`, `help`; optional `en`/`zh` and `--json`. |
+| `dsh-oceandive` skill | The same rules, loadable by the model or via `/dsh-oceandive`. |
 
 The rules point the model at DSH's built-in Computer Use: it must work only through the CUA tool exposed in the session, respect per-app consent, ask before sending, deleting, paying or changing permissions, and stop immediately when you stop or interrupt it. The rules are guidance for the model, not a hard security boundary; DSH's CUA permissions and your supervision remain the boundary.
 
@@ -33,36 +33,36 @@ The package is a DSH bundle: it declares `dsh.bundle` and `dsh.client`, ships pr
 ### From DSH
 
 1. Open **Plugins → Add plugin**.
-2. Enter the GitHub installation spec: `github:Kirakila7/dsh-skydive-lite` (append `#v0.1.0` to pin the release tag, or a commit SHA for a fixed copy).
-3. Enable **Skydive-lite** if it is not enabled automatically.
+2. Enter the GitHub installation spec: `github:Kirakila7/dsh-oceandive` (append `#v0.2.0` to pin the release tag, or a commit SHA for a fixed copy).
+3. Enable **OceanDive** if it is not enabled automatically.
 4. Open **Plugins → Built-in plugin settings → Computer use** and turn Computer Use on.
 5. Start a new session (or the next turn) so the CUA tool becomes visible to the model.
 
 ### With the DSH CLI
 
 ```sh
-dsh plugin --profile desktop add github:Kirakila7/dsh-skydive-lite
+dsh plugin --profile desktop add github:Kirakila7/dsh-oceandive
 ```
 
-Then enable Computer Use and start a new session. If you install from a checkout, `dsh plugin --profile <name> add ./dsh-skydive-lite` also works.
+Then enable Computer Use and start a new session. If you install from a checkout, `dsh plugin --profile <name> add ./dsh-oceandive` also works.
 
 ### Release tarball
 
-Each release attaches `dsh-skydive-lite-<version>.tgz` for storefronts and offline installs. See the [releases](https://github.com/Kirakila7/dsh-skydive-lite/releases).
+Each release attaches `dsh-oceandive-<version>.tgz` for storefronts and offline installs. See the [releases](https://github.com/Kirakila7/dsh-oceandive/releases).
 
 ## Use it
 
 1. Turn Computer Use on (see above).
-2. Click **Insert Skydive prompt** under the composer, replace the task placeholder with what you want done, and press **Enter** (or type `Skydive: <task>` yourself, or use Voice input). The prompt is inserted, never auto-sent.
-3. The model calls `skydive_status`, then `skydive_begin`, then operates apps only through DSH's CUA tool. The first time it selects an app, DSH asks you to allow it.
-4. Watch the run. Use **Stop** (in the bar or the composer), `Esc` twice, or send a message to interrupt. Use `/skydive status` to see the recorded run; `/skydive end [summary]` ends it manually.
-5. When the task is complete, the model calls `skydive_end` with a summary.
+2. Click **Insert OceanDive prompt** under the composer, replace the task placeholder with what you want done, and press **Enter** (or type `OceanDive: <task>` yourself, or use Voice input). The prompt is inserted, never auto-sent.
+3. The model calls `oceandive_status`, then `oceandive_begin`, then operates apps only through DSH's CUA tool. The first time it selects an app, DSH asks you to allow it.
+4. Watch the run. Use **Stop** (in the bar or the composer), `Esc` twice, or send a message to interrupt. Use `/oceandive status` to see the recorded run; `/oceandive end [summary]` ends it manually.
+5. When the task is complete, the model calls `oceandive_end` with a summary.
 
-The bar's Computer Use state comes from DSH's plugin inventory (the `ui-cua` and platform provider rows). It is a display of the switch, not a separate permission system. `skydive_status` reads the live setting and provider directly.
+The bar's Computer Use state comes from DSH's plugin inventory (the `ui-cua` and platform provider rows). It is a display of the switch, not a separate permission system. `oceandive_status` reads the live setting and provider directly.
 
 ## What it is not
 
-- **Not a full Skydive**: there is no continuous desktop video stream, no live audio-token input, no full-duplex "listen while acting" loop, and no always-on listening. Voice, if enabled, is DSH dictation → text.
+- **Not a live full-duplex audio-video copilot**: there is no continuous desktop video stream, no live audio-token input, no full-duplex "listen while acting" loop, and no always-on listening. Voice, if enabled, is DSH dictation → text.
 - **Not a CUA replacement**: it does not implement its own clicks, screenshots, app consent, or logs. It calls DSH's CUA tools and reads the official `cua/operation-submit` event to count operations.
 - **Not a model loop**: it does not call an LLM itself or change the agent loop. DSH's normal turn/tool loop drives everything.
 - **Not a background daemon**: there is no capture process, overlay window, or always-on recorder.
@@ -80,18 +80,18 @@ The bar's Computer Use state comes from DSH's plugin inventory (the `ui-cua` and
 - The CUA tool is visible to the model only after Computer Use is on and, depending on the preset, in a new session or the next turn.
 - Windows: simulated keyboard/mouse input does not support UWP apps. Elevated windows may be inaccessible. Keep the desktop unlocked.
 - System mouse/keyboard input is blocked by the DSH UI policy unless you allow it in Computer Use settings; background window input and `invoke`/`setValue` work without it.
-- Run state is in-memory on the Host: `skydive_begin`/`skydive_end` counts survive only until the Agent or Host restarts (the tool calls themselves remain in the session log). `/skydive end` can close a run manually.
-- `skydive_end` does not stop a running turn; use Stop, `Esc` twice, or send a message. The panel Stop calls the session's cancel; it does not rewind CUA's own consent records.
-- `/skydive` is a normal DSH command, so it appends the command lifecycle events DSH records for commands.
-- The bar infers the Computer Use switch from plugin-inventory row phases; during reloads it can briefly show "starting"/"off"; `skydive_status` and the Computer Use settings page are authoritative.
+- Run state is in-memory on the Host: `oceandive_begin`/`oceandive_end` counts survive only until the Agent or Host restarts (the tool calls themselves remain in the session log). `/oceandive end` can close a run manually.
+- `oceandive_end` does not stop a running turn; use Stop, `Esc` twice, or send a message. The panel Stop calls the session's cancel; it does not rewind CUA's own consent records.
+- `/oceandive` is a normal DSH command, so it appends the command lifecycle events DSH records for commands.
+- The bar infers the Computer Use switch from plugin-inventory row phases; during reloads it can briefly show "starting"/"off"; `oceandive_status` and the Computer Use settings page are authoritative.
 - The rules are not a hard guard: the model may still misjudge a task. Keep high-risk actions under your review.
-- No `Config` form: language, copy, and timeouts are constants. There is no `/skydive` customization yet.
+- No `Config` form: language, copy, and timeouts are constants. There is no `/oceandive` customization yet.
 
 ## Verification
 
 - `node --test` → **46/46 tests** pass: Host status/run/command/tools, Client module registration and component logic, manifest/locale/icon/detail checks, and regressions for reading the real `ui-cua.enabled` setting.
-- Real smoke on DSH 0.3.0-rc.2 / Windows 11: installed link bundle; Host tools/skill and the `skydive-lite` composer-dock entry registered; `skydive_status` → READY after enabling Computer Use; `skydive_begin` → real CUA on a classic Win32 app (accessibility tree read, `setValue` write, fresh-read verification, clear, minimize) → `skydive_end`; 23 CUA operations counted; no files changed. Notepad was skipped because it is a UWP app on this Windows build.
-- Not yet exercised: the `/skydive` command in the composer, clicking the panel's Stop button, the high-risk confirmation flow, voice-input integration, Plugin Manager detail/icon rendering, and a restart. See [VERIFICATION.md](VERIFICATION.md).
+- Real smoke on DSH 0.3.0-rc.2 / Windows 11 (verified prior to the `dsh-oceandive` rename): installed link bundle; Host tools/skill and composer-dock entry registered; status tool → READY after enabling Computer Use; begin → real CUA on a classic Win32 app (accessibility tree read, `setValue` write, fresh-read verification, clear, minimize) → end; 23 CUA operations counted; no files changed. Notepad was skipped because it is a UWP app on this Windows build.
+- Not yet exercised: the `/oceandive` command in the composer, clicking the panel's Stop button, the high-risk confirmation flow, voice-input integration, Plugin Manager detail/icon rendering, and a restart. See [VERIFICATION.md](VERIFICATION.md).
 
 ## Development
 

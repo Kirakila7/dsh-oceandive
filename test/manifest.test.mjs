@@ -45,7 +45,7 @@ test('package.json is a publishable DSH bundle with the expected display/runtime
   assert.notEqual(manifest.private, true)
   assert.equal(manifest.type, 'module')
   assert.equal(manifest.license, 'MIT')
-  assert.match(manifest.repository.url, /github\.com\/Kirakila7\/dsh-skydive-lite/u)
+  assert.match(manifest.repository.url, /github\.com\/Kirakila7\/dsh-oceandive/u)
   assert.equal(manifest.engines.dsh, '^0.3.0-rc.2')
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(manifest.dsh.client.platform, 'web')
@@ -75,19 +75,19 @@ test('package.json is a publishable DSH bundle with the expected display/runtime
   }
 })
 
-test('cordis.patch.yml inserts exactly the Skydive-lite row and overrides nothing', () => {
+test('cordis.patch.yml inserts exactly the OceanDive row and overrides nothing', () => {
   const patch = readFileSync(join(ROOT, 'cordis.patch.yml'), 'utf8')
   assert.match(patch, /^- insert:/mu)
-  assert.match(patch, /id: skydive-lite/mu)
-  assert.match(patch, /name: 'dsh-skydive-lite'/mu)
+  assert.match(patch, /id: oceandive/mu)
+  assert.match(patch, /name: 'dsh-oceandive'/mu)
   assert.ok(!/override|remove:|disabled:/u.test(patch.replace(/^\s*#.*$/gmu, '')), 'patch should only insert')
   const rows = [...patch.matchAll(/^\s+-\s+id:\s*(\S+)/gmu)].map((match) => match[1])
   assert.deepEqual(rows, [PLUGIN_ID])
-  assert.equal(PLUGIN_ID, 'skydive-lite')
-  assert.equal(SKILL_NAME, 'skydive-lite')
-  assert.equal(COMMAND_NAME, 'skydive')
-  assert.deepEqual([TOOL_STATUS, TOOL_BEGIN, TOOL_END], ['skydive_status', 'skydive_begin', 'skydive_end'])
-  assert.equal(MODE, 'skydive-lite')
+  assert.equal(PLUGIN_ID, 'oceandive')
+  assert.equal(SKILL_NAME, 'dsh-oceandive')
+  assert.equal(COMMAND_NAME, 'oceandive')
+  assert.deepEqual([TOOL_STATUS, TOOL_BEGIN, TOOL_END], ['oceandive_status', 'oceandive_begin', 'oceandive_end'])
+  assert.equal(MODE, 'oceandive')
 })
 
 test('locale files carry localized display metadata and valid detail documents', () => {
@@ -95,7 +95,7 @@ test('locale files carry localized display metadata and valid detail documents',
   const zh = JSON.parse(readFileSync(join(ROOT, 'locale/zh.json'), 'utf8'))
   for (const [lang, locale] of [['en', en], ['zh', zh]]) {
     assert.equal(typeof locale.meta.title, 'string')
-    assert.equal(locale.meta.title, 'Skydive-lite')
+    assert.equal(locale.meta.title, 'OceanDive')
     assert.ok(locale.meta.description.length > 120, `${lang} description explains capability, usage, and limits`)
     assert.equal(typeof locale.meta.detail, 'string')
     const detailPath = join(ROOT, locale.meta.detail)
@@ -175,7 +175,7 @@ test('icon and feature image are self-contained, original SVG artwork without te
   assert.ok(icon.includes('linearGradient'), 'icon uses the restrained blue gradient family')
   assert.ok(icon.includes('cursor') || icon.includes('Cursor'), 'icon subject includes the cursor payload')
   const preview = checkArtwork('docs/preview.svg', { width: 640, height: 300 })
-  assert.ok(preview.includes('skydive') || preview.includes('Skydive'), 'feature image is specific to Skydive-lite')
+  assert.ok(preview.includes('oceandive') || preview.includes('OceanDive'), 'feature image is specific to OceanDive')
   // A single feature image per bundle; language variants share it.
   const docs = listFiles().filter((rel) => rel.startsWith('docs/') && !rel.endsWith('.md'))
   assert.deepEqual(docs, ['docs/preview.svg'])
@@ -190,7 +190,7 @@ test('no template copy or unrelated project content leaked into the bundle', () 
     && rel !== 'docs/VERIFICATION.md'
     && /\.(js|mjs|json|md|yml|svg)$/u.test(rel))
   const text = files.map((rel) => readFileSync(join(ROOT, rel), 'utf8')).join('\n')
-  for (const leftover of ['my-decoration', 'Composer decoration', 'blue circle below', 'skydive-dsh-plugin', 'Matsuhama', 'toy-cat-town', 'case564', '@local/skydive-lite']) {
+  for (const leftover of ['my-decoration', 'Composer decoration', 'blue circle below', 'skydive-dsh-plugin', 'dsh-skydive-lite', 'skydive-lite', 'Matsuhama', 'toy-cat-town', 'case564', '@local/skydive-lite']) {
     assert.ok(!text.includes(leftover), `unexpected leftover: ${leftover}`)
   }
   // No credentials or personal Host paths.
