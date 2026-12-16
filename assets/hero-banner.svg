@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" fill="none">
+  <!-- OceanDive Live hero artwork (macOS & Windows · Antigravity + DSH + Gemini Live). -->
+  <defs>
+    <linearGradient id="od-hero-bg" x1="0" y1="0" x2="960" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset="0.55" stop-color="#0D213B"/>
+      <stop offset="1" stop-color="#131C3E"/>
+    </linearGradient>
+    <linearGradient id="od-hero-wave" x1="60" y1="70" x2="210" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#51CFDB"/>
+      <stop offset="0.55" stop-color="#6DA4F7"/>
+      <stop offset="1" stop-color="#4B66E0"/>
+    </linearGradient>
+    <linearGradient id="od-hero-pill" x1="470" y1="36" x2="870" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#112744"/>
+      <stop offset="1" stop-color="#192852"/>
+    </linearGradient>
+    <radialGradient id="od-hero-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 185) rotate(90) scale(130 220)">
+      <stop stop-color="#51CFDB" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#51CFDB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="960" height="340" rx="24" fill="url(#od-hero-bg)"/>
+  <ellipse cx="700" cy="185" rx="220" ry="130" fill="url(#od-hero-glow)"/>
+
+  <!-- Left brand emblem -->
+  <rect x="52" y="56" width="84" height="84" rx="22" fill="#0B182C" stroke="url(#od-hero-wave)" stroke-width="2.5"/>
+  <path d="M62 88C71 74 84 73 94 81C104 89 114 88 122 79C117 93 104 99 92 91C81 84 70 85 62 88Z" fill="url(#od-hero-wave)"/>
+  <path d="M89 96L89 122L97 115L103 125L109 122L103 112L112 110Z" fill="#7699F8" stroke="#CFE3FF" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="72" cy="112" r="3.8" fill="#51CFDB"/>
+
+  <!-- Left title placeholders (geometric pill bars, zero font dependency) -->
+  <rect x="52" y="164" width="236" height="16" rx="8" fill="#EDF4FF"/>
+  <rect x="52" y="192" width="320" height="10" rx="5" fill="#8EA5C4"/>
+  <rect x="52" y="210" width="270" height="10" rx="5" fill="#607B9F"/>
+
+  <!-- Mode chips -->
+  <rect x="52" y="242" width="84" height="28" rx="14" fill="#163052" stroke="#51CFDB" stroke-opacity="0.6"/>
+  <circle cx="70" cy="256" r="4" fill="#51CFDB"/>
+  <rect x="82" y="253" width="40" height="6" rx="3" fill="#EDF4FF"/>
+
+  <rect x="146" y="242" width="88" height="28" rx="14" fill="#16294B" stroke="#6DA4F7" stroke-opacity="0.5"/>
+  <circle cx="164" cy="256" r="4" fill="#38C98A"/>
+  <rect x="176" y="253" width="44" height="6" rx="3" fill="#CFE3FF"/>
+
+  <rect x="244" y="242" width="108" height="28" rx="14" fill="#1F2442" stroke="#F6B244" stroke-opacity="0.55"/>
+  <circle cx="262" cy="256" r="4" fill="#F6B244"/>
+  <rect x="274" y="253" width="64" height="6" rx="3" fill="#FFE2AE"/>
+
+  <!-- Right desktop stage mockup -->
+  <rect x="444" y="34" width="466" height="272" rx="18" fill="#0B182C" stroke="#51CFDB" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- Window dots -->
+  <circle cx="466" cy="54" r="4.5" fill="#F06565"/>
+  <circle cx="482" cy="54" r="4.5" fill="#F6B244"/>
+  <circle cx="498" cy="54" r="4.5" fill="#38C98A"/>
+
+  <!-- Capture-excluded floating HUD pill -->
+  <rect x="530" y="42" width="296" height="32" rx="16" fill="url(#od-hero-pill)" stroke="#51CFDB" stroke-opacity="0.7" stroke-width="1.4"/>
+  <circle cx="550" cy="58" r="5" fill="#38C98A"/>
+  <rect x="564" y="54" width="88" height="8" rx="4" fill="#EDF4FF" opacity="0.92"/>
+  <rect x="664" y="52" width="4" height="12" rx="2" fill="#51CFDB"/>
+  <rect x="672" y="49" width="4" height="18" rx="2" fill="#51CFDB"/>
+  <rect x="680" y="53" width="4" height="10" rx="2" fill="#6DA4F7"/>
+  <rect x="688" y="48" width="4" height="20" rx="2" fill="#51CFDB"/>
+  <rect x="696" y="54" width="4" height="8" rx="2" fill="#6DA4F7"/>
+  <rect x="762" y="48" width="52" height="20" rx="10" fill="#B93434"/>
+  <rect x="774" y="55" width="28" height="6" rx="3" fill="#FFFFFF"/>
+
+  <!-- Mock app layout inside screen -->
+  <rect x="466" y="92" width="120" height="194" rx="10" fill="#10213A"/>
+  <rect x="480" y="108" width="84" height="8" rx="4" fill="#334F78"/>
+  <rect x="480" y="126" width="92" height="8" rx="4" fill="#233B5E"/>
+  <rect x="480" y="144" width="76" height="8" rx="4" fill="#233B5E"/>
+
+  <rect x="600" y="92" width="290" height="194" rx="10" fill="#10213A"/>
+  <rect x="618" y="110" width="180" height="10" rx="5" fill="#416291"/>
+  <rect x="618" y="132" width="246" height="44" rx="8" fill="#152B49" stroke="#51CFDB" stroke-opacity="0.35"/>
+
+  <!-- Click-through Guide circle + arrow annotation -->
+  <circle cx="776" cy="154" r="24" stroke="#51CFDB" stroke-width="2.8" fill="#51CFDB" fill-opacity="0.12"/>
+  <circle cx="776" cy="154" r="30" stroke="#51CFDB" stroke-opacity="0.3" stroke-width="4"/>
+  <path d="M674 220L752 170" stroke="#51CFDB" stroke-width="3" stroke-linecap="round"/>
+  <path d="M740 168L754 169L747 181" stroke="#6DA4F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Hard local Safety Gate confirm card -->
+  <rect x="618" y="210" width="254" height="62" rx="12" fill="#1C2438" stroke="#F6B244" stroke-width="1.5"/>
+  <circle cx="636" cy="230" r="5" fill="#F6B244"/>
+  <rect x="648" y="226" width="128" height="7" rx="3.5" fill="#FFE2AE"/>
+  <rect x="648" y="240" width="96" height="5" rx="2.5" fill="#8EA5C4"/>
+  <rect x="752" y="242" width="48" height="20" rx="7" fill="#243554"/>
+  <rect x="808" y="242" width="54" height="20" rx="7" fill="#4B66E0"/>
+</svg>

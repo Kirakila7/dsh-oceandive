@@ -88,7 +88,7 @@ test('RunStore counts operations only inside an active run', () => {
 test('computeStatus reports a disabled Computer Use with enable steps', () => {
   const status = computeStatus(fakeCtx(), AGENT, EMPTY_RUNS, { platform: 'win32' })
   assert.equal(status.mode, 'oceandive')
-  assert.equal(status.version, '0.2.0')
+  assert.equal(status.version, '1.0.0')
   assert.equal(status.ready, false)
   assert.equal(status.cua.enabled, false)
   assert.equal(status.cua.provider, null)

@@ -115,10 +115,17 @@ The bundle has no `Config` schema. Language, copy, timeouts, and paths are const
 
 ## Future work
 
-- A rendering/screenshot asset for the plugin storefront and a raster icon.
-- More end-to-end verification: the `/oceandive` command in the composer, panel Stop/cancel, high-risk confirmation, voice-input flow, and restart behavior.
-- Optional config (language, copy, timeouts) and a status line for CUA consent state.
-- A separate real-time companion (capture/overlay/streaming) would be a different project with different security properties; it should not be folded into this turn-based plugin without rethinking consent and data handling.
+- Optional prebuilt signed macOS `.dmg` and Windows `.exe` tray launchers wrapping `oceandive studio` and `oceandive enable`.
+- Additional end-to-end verification across macOS Accessibility grants, Windows UIA real apps, and multi-display setups.
+- Optional pluggable local grounding workers for canvas-only apps with sparse Accessibility trees.
+
+## v1.0.0 Dual-Host & Gemini Live Extension
+
+In `v1.0.0`, `dsh-oceandive` expanded from a DSH-only turn-based companion into a dual-host bundle while keeping 100% backward compatibility with the DSH `0.3.0-rc.2` Host/Client contract:
+
+- **Gemini Live Engine (`live/gemini-live.js`, `live/engine.js`, `live/protocol.js`, `live/safety.js`)**: Native Node.js WebSocket client implementing `BidiGenerateContent` (16 kHz PCM audio, ≤1 FPS change-gated screen stream, `contextWindowCompression`, `sessionResumption`, barge-in, 1ms EN/ZH local fast-path, and a non-bypassable local `SafetyGate`).
+- **Native macOS & Windows Helpers (`macos/OceanDiveHelper.swift`, `windows/OceanDiveHelper.ps1`, `live/desktop-bridge.js`)**: Zero external dependencies; capture-excluded floating HUD (`sharingType = .none` / `WDA_EXCLUDEFROMCAPTURE`), semantic Accessibility/UIA resolution with automatic password redaction, physical mouse-move pause, and double-`Esc` emergency stop.
+- **Zero-Key Subscription Reuse & Antigravity Native Plugin (`live/subscriptions.js`, `plugin.json`, `mcp_config.json`, `mcp/server.js`, `skills/oceandive/SKILL.md`, `rules/AGENTS.md`)**: Auto-discovered by Antigravity Desktop (`~/.gemini/config/plugins/oceandive`) and installable in DSH Desktop so users reuse their existing desktop subscriptions without separate API keys.
 
 ## Verification
 

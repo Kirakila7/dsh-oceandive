@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <!-- OceanDive square logo (128x128, transparent background, ~12% safe margin, high contrast on light and dark themes). -->
+  <defs>
+    <linearGradient id="oceandive-logo-ring" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#51CFDB"/>
+      <stop offset="0.52" stop-color="#5F96F4"/>
+      <stop offset="1" stop-color="#3E57D4"/>
+    </linearGradient>
+    <linearGradient id="oceandive-logo-wave" x1="22" y1="34" x2="106" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#62E3EE"/>
+      <stop offset="0.55" stop-color="#6DA4F7"/>
+      <stop offset="1" stop-color="#4864DC"/>
+    </linearGradient>
+    <linearGradient id="oceandive-logo-cursor" x1="56" y1="58" x2="88" y2="104" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7699F8"/>
+      <stop offset="1" stop-color="#364EC2"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="100" height="100" rx="28" fill="#0B182C" stroke="url(#oceandive-logo-ring)" stroke-width="3"/>
+  <path d="M24 50C36 31 54 29 67 40C80 51 94 49 105 37C99 56 81 64 64 53C50 44 35 46 24 50Z" fill="url(#oceandive-logo-wave)"/>
+  <path d="M58 61L58 96L68 87L76 101L84 97L76 83L89 81Z" fill="url(#oceandive-logo-cursor)" stroke="#CFE3FF" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="37" cy="82" r="5" fill="#51CFDB"/>
+  <circle cx="94" cy="70" r="3.6" fill="#51CFDB" opacity="0.9"/>
+</svg>

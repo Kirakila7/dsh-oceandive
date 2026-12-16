@@ -1,0 +1,18 @@
+{
+  "name": "oceandive",
+  "displayName": "OceanDive Live",
+  "version": "1.0.0",
+  "description": "Open-source Skydive alternative for macOS & Windows: real-time Gemini Live voice-and-screen control, zero-key subscription reuse in Antigravity & DSH Desktop, capture-excluded floating HUD, Guide annotations, and a hard local safety gate.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check OceanDive doctor for macOS/Windows permissions and zero-key subscription readiness",
+    "Start OceanDive in Guide mode and highlight step-by-step on my screen without clicking",
+    "Run OceanDive zero-key Demo mode to preview on-screen annotations and the local safety gate"
+  ],
+  "author": {
+    "name": "Kirakila7",
+    "url": "https://github.com/Kirakila7"
+  },
+  "homepage": "https://github.com/Kirakila7/dsh-oceandive#readme",
+  "repository": "https://github.com/Kirakila7/dsh-oceandive"
+}

@@ -1,10 +1,13 @@
 {
   "name": "dsh-oceandive",
-  "version": "0.2.0",
-  "description": "A supervised desktop-companion bar, agent tools, command, and skill for hands-on desktop tasks with DeepSeek Harness Computer Use.",
+  "version": "1.0.0",
+  "description": "Open-source alternative to OpenAI Skydive for macOS & Windows — Gemini Live voice + screen desktop agent, 1-click Antigravity & DSH plugin reusing your existing subscription, MCP server, and hard local safety gate.",
   "type": "module",
+  "bin": {
+    "oceandive": "./bin/oceandive.js"
+  },
   "scripts": {
-    "test": "node --test test/host-core.test.mjs test/host-plugin.test.mjs test/client.test.mjs test/client-render.test.mjs test/manifest.test.mjs"
+    "test": "node --test test/host-core.test.mjs test/host-plugin.test.mjs test/client.test.mjs test/client-render.test.mjs test/manifest.test.mjs test/live-engine.test.mjs test/mcp-server.test.mjs test/antigravity-plugin.test.mjs"
   },
   "license": "MIT",
   "author": "Kirakila7",
@@ -17,13 +20,19 @@
     "url": "https://github.com/Kirakila7/dsh-oceandive/issues"
   },
   "keywords": [
+    "openai-skydive",
+    "skydive-alternative",
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
+    "antigravity-plugin",
+    "gemini-live",
+    "mcp-server",
     "computer-use",
-    "cua",
-    "oceandive",
-    "desktop-automation"
+    "voice-agent",
+    "desktop-automation",
+    "macos",
+    "windows",
+    "oceandive"
   ],
   "engines": {
     "dsh": "^0.3.0-rc.2"
@@ -38,6 +47,17 @@
     "index.js",
     "client.js",
     "lib",
+    "live",
+    "macos",
+    "windows",
+    "mcp",
+    "bin",
+    "scripts",
+    "assets",
+    "rules",
+    "skills",
+    "plugin.json",
+    "mcp_config.json",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
