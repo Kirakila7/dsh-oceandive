@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Skydive-lite",
+    "description": "在输入框下方添加 Skydive-lite 状态条与 Skydive 工具，用 DSH 内置 Computer Use 完成“你在旁边看着”的桌面任务。状态条显示 Computer Use 是否开启，可把 Skydive 开始指令填入输入框，并停止当前回合。先在 Plugins → Built-in plugin settings → Computer use 开启 Computer Use，再点“填入 Skydive 指令”，补上任务后按 Enter（可打字，或用可选的语音输入）。Skydive-lite 规则要求模型只通过 DSH CUA 操作：每个应用都需要你授权、操作会记录，发送/删除/支付/改权限前会先问你。仅支持按需截图与无障碍树，没有连续全屏视频和实时音频。/skydive 查看状态；/skydive-lite 载入规则。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

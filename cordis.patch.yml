@@ -1,0 +1,7 @@
+# Skydive-lite bundle patch.
+# One row activates the Host half (tools, /skydive command, skydive-lite skill);
+# package.json `dsh.client` loads the Client half (composer dock bar) under the
+# same package id. No existing row is overridden and no config is required.
+- insert:
+    - id: skydive-lite
+      name: 'dsh-skydive-lite'

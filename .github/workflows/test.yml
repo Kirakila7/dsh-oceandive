@@ -1,0 +1,16 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --check index.js client.js
+      - run: node --test test/host-core.test.mjs test/host-plugin.test.mjs test/client.test.mjs test/client-render.test.mjs test/manifest.test.mjs
