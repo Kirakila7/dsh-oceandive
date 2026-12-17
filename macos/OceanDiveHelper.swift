@@ -619,7 +619,7 @@ final class OceanDiveHUDApp: NSObject, NSApplicationDelegate {
 
   func setupPill() {
     let screen = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
-    let pillW: CGFloat = 420
+    let pillW: CGFloat = 492
     let pillH: CGFloat = 44
     let origin = NSPoint(x: screen.midX - pillW / 2, y: screen.maxY - pillH - 14)
 
@@ -646,12 +646,12 @@ final class OceanDiveHUDApp: NSObject, NSApplicationDelegate {
     root.layer?.borderColor = NSColor(calibratedRed: 0.32, green: 0.81, blue: 0.86, alpha: 0.45).cgColor
 
     modeBadge = NSTextField(labelWithString: "OceanDive")
-    modeBadge.frame = NSRect(x: 16, y: 13, width: 96, height: 18)
+    modeBadge.frame = NSRect(x: 16, y: 13, width: 132, height: 18)
     modeBadge.font = NSFont.systemFont(ofSize: 12, weight: .bold)
     modeBadge.textColor = NSColor(calibratedRed: 0.45, green: 0.88, blue: 0.94, alpha: 1.0)
 
     statusLabel = NSTextField(labelWithString: "Ready · Double-Esc stops")
-    statusLabel.frame = NSRect(x: 114, y: 13, width: 222, height: 18)
+    statusLabel.frame = NSRect(x: 152, y: 13, width: 256, height: 18)
     statusLabel.font = NSFont.systemFont(ofSize: 12, weight: .medium)
     statusLabel.textColor = .white
     statusLabel.lineBreakMode = .byTruncatingTail

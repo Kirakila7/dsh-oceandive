@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="OceanDive Live — Open-source Skydive alternative for macOS and Windows with floating capture-excluded HUD, Guide annotations, and local safety gate" width="880">
+  <img src="assets/oceandive-demo.gif" alt="OceanDive Live Demo — Guide mode click-through HUD annotations, 1ms local fast-path, 1-click Antigravity & DSH subscription reuse (0 API key), and hard local Safety Gate" width="880">
+</p>
+
+<p align="center">
+  <sub>Live capture on macOS 27.2.1 (<code>AX:✓ · Screen:✓</code>): Guide mode click-through annotations (0 clicks) → 1ms local fast-path &amp; 1-click Antigravity / DSH zero-key subscription reuse → Hard local Safety Gate blocking <code>click @"Send Email"</code> until local confirmation.</sub>
 </p>
 
 <h1 align="center">OceanDive (dsh-oceandive)</h1>

@@ -1,6 +1,6 @@
 {
   "name": "dsh-oceandive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open-source alternative to OpenAI Skydive for macOS & Windows — Gemini Live voice + screen desktop agent, 1-click Antigravity & DSH plugin reusing your existing subscription, MCP server, and hard local safety gate.",
   "type": "module",
   "bin": {

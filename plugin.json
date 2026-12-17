@@ -1,7 +1,7 @@
 {
   "name": "oceandive",
   "displayName": "OceanDive Live",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open-source Skydive alternative for macOS & Windows: real-time Gemini Live voice-and-screen control, zero-key subscription reuse in Antigravity & DSH Desktop, capture-excluded floating HUD, Guide annotations, and a hard local safety gate.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

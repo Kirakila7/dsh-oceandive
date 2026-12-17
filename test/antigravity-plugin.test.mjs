@@ -25,7 +25,7 @@ test('Antigravity plugin.json contains only valid documented top-level fields an
     assert.ok(ALLOWED_PLUGIN_JSON_KEYS.has(key), `unexpected top-level field in plugin.json: ${key}`)
   }
   assert.equal(manifest.name, 'oceandive')
-  assert.equal(manifest.version, '1.0.0')
+  assert.equal(manifest.version, '1.0.1')
   assert.ok(typeof manifest.description === 'string' && manifest.description.length > 40)
   assert.equal(manifest.logo, 'assets/logo.svg')
   assert.ok(existsSync(join(ROOT, manifest.logo)), 'plugin logo file exists')

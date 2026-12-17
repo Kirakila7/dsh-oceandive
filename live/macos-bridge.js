@@ -81,7 +81,7 @@ export class MacOSBridge extends EventEmitter {
       await execFileAsync(
         'swiftc',
         [
-          '-O',
+          '-Onone',
           '-module-cache-path', modCacheDir,
           '-framework', 'AppKit',
           '-framework', 'ApplicationServices',

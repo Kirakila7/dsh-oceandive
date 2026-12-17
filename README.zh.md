@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="OceanDive Live — 支持 macOS 与 Windows 的开源 Skydive 替代方案，自带不入镜悬浮 HUD、屏幕标注引导与本地硬安全闸门" width="880">
+  <img src="assets/oceandive-demo.gif" alt="OceanDive Live 实录演示 — Guide 点击穿透标注、1ms 本地快路径、一键复用 Antigravity & DSH 订阅额度（免 API Key）与本地硬安全闸门拦截" width="880">
+</p>
+
+<p align="center">
+  <sub>macOS 27.2.1 实录（<code>AX:✓ · Screen:✓</code>）：Guide 模式点击穿透画圈标注（0 误触）→ 1ms 本地快路径与 Antigravity / DSH 免 Key 一键订阅复用 → 本地硬安全闸门强制拦截高风险 <code>click @"Send Email"</code>。</sub>
 </p>
 
 <h1 align="center">OceanDive (dsh-oceandive)</h1>
