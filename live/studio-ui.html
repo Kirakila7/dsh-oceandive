@@ -376,7 +376,8 @@
           <div id="caption" class="caption" data-i18n="captionIdle">点击麦克风启动 Gemini Live，或点「零密钥演示」体验浮窗与安全闸门</div>
         </div>
         <div class="stage-actions">
-          <button id="startLiveBtn" class="btn primary" data-i18n="startLive">启动 Gemini Live</button>
+          <button id="showcaseBtn" class="btn primary">🎬 播放 15 秒商业录屏剧本</button>
+          <button id="startLiveBtn" class="btn" data-i18n="startLive">启动 Gemini Live</button>
           <button id="micBtn" class="btn" data-i18n="micOff">开启麦克风</button>
           <button id="shareBtn" class="btn" data-i18n="shareScreen">共享屏幕流 (1 FPS)</button>
           <button id="demoBtn" class="btn" data-i18n="runDemo">零密钥演示</button>
@@ -684,6 +685,10 @@
     $('demoBtn').onclick = async () => {
       await fetch('/api/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'demo' }) })
       await fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: 'Highlight search & preview safe action' }) })
+    }
+    $('showcaseBtn').onclick = async () => {
+      addFeed('ai', '🎬 启动 15 秒录屏剧本：Guide 标注 → Dry-run 高亮 → 硬安全闸门拦截弹窗…')
+      await fetch('/api/showcase', { method: 'POST' })
     }
     $('approveBtn').onclick = () => pendingConfirmId && fetch('/api/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: pendingConfirmId, approved: true }) })
     $('denyBtn').onclick = () => pendingConfirmId && fetch('/api/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: pendingConfirmId, approved: false }) })

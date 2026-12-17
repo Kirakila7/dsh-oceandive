@@ -160,13 +160,16 @@ export class MacOSBridge extends EventEmitter {
   }
 
   /** Start the capture-excluded native floating HUD + global input monitor daemon. */
-  async startHUD() {
+  async startHUD({ recordVisible = false } = {}) {
     if (!this.isMacOS()) return { ok: false, reason: 'non_macos' }
     if (this.hudProc && !this.hudProc.killed) return { ok: true, alreadyRunning: true }
     const built = await this.ensureHelper()
     if (!built.ok) return built
 
-    const child = spawn(this.binPath, ['hud'], { stdio: ['pipe', 'pipe', 'pipe'] })
+    const env = recordVisible || process.env.OCEANDIVE_HUD_RECORDABLE === '1'
+      ? { ...process.env, OCEANDIVE_HUD_RECORDABLE: '1' }
+      : process.env
+    const child = spawn(this.binPath, ['hud'], { stdio: ['pipe', 'pipe', 'pipe'], env })
     this.hudProc = child
     let buf = ''
 

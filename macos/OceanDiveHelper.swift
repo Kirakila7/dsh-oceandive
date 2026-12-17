@@ -601,6 +601,8 @@ final class OceanDiveHUDApp: NSObject, NSApplicationDelegate {
     writeJSON(["event": "hud_ready", "sharingExcluded": true])
   }
 
+  var recordVisible = ProcessInfo.processInfo.environment["OCEANDIVE_HUD_RECORDABLE"] == "1"
+
   func setupCanvas() {
     let frame = NSScreen.main?.frame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
     canvasWindow = NSWindow(contentRect: frame, styleMask: [.borderless], backing: .buffered, defer: false)
@@ -608,7 +610,7 @@ final class OceanDiveHUDApp: NSObject, NSApplicationDelegate {
     canvasWindow.backgroundColor = .clear
     canvasWindow.ignoresMouseEvents = true
     canvasWindow.level = .screenSaver
-    canvasWindow.sharingType = .none // Excluded from screen captures!
+    canvasWindow.sharingType = recordVisible ? .readOnly : .none // Excluded from captures unless recording demo
     canvasWindow.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
     canvasView = AnnotationCanvasView(frame: frame)
     canvasWindow.contentView = canvasView
@@ -630,7 +632,7 @@ final class OceanDiveHUDApp: NSObject, NSApplicationDelegate {
     pillPanel.isOpaque = false
     pillPanel.backgroundColor = .clear
     pillPanel.level = .floating
-    pillPanel.sharingType = .none // Excluded from screen captures!
+    pillPanel.sharingType = recordVisible ? .readOnly : .none // Excluded from captures unless recording demo
     pillPanel.isMovableByWindowBackground = true
     pillPanel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
 
@@ -681,7 +683,7 @@ final class OceanDiveHUDApp: NSObject, NSApplicationDelegate {
     confirmPanel.isOpaque = false
     confirmPanel.backgroundColor = .clear
     confirmPanel.level = .floating
-    confirmPanel.sharingType = .none
+    confirmPanel.sharingType = recordVisible ? .readOnly : .none
     confirmPanel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
 
     let box = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: w, height: h))

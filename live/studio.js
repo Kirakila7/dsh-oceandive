@@ -190,6 +190,11 @@ export class OceanDiveStudioServer {
         return sendJson(res, 200, result)
       }
 
+      if (method === 'POST' && url.pathname === '/api/showcase') {
+        void this.engine.runShowcaseSequence()
+        return sendJson(res, 200, { ok: true, started: true })
+      }
+
       if (method === 'POST' && url.pathname === '/api/enable-host') {
         const body = await readBodyJson(req)
         if (body.host === 'antigravity') {

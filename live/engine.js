@@ -441,6 +441,7 @@ export class OceanDiveEngine extends EventEmitter {
     mode = this.mode,
     voiceName = this.voiceName,
     withHUD = true,
+    recordVisible = false,
     autoCaptureFps = 1,
   } = {}) {
     if (VALID_MODES.includes(mode)) this.mode = mode
@@ -453,7 +454,7 @@ export class OceanDiveEngine extends EventEmitter {
 
     const supportsNativeDesktop = this.bridge.isMacOS?.() || this.bridge.isWindows?.()
     if (withHUD && supportsNativeDesktop) {
-      await this.bridge.startHUD()
+      await this.bridge.startHUD({ recordVisible })
       this.bridge.sendHUD({ op: 'status', mode: this.mode, text: 'Connecting…', aiActive: false })
     }
 
@@ -663,6 +664,48 @@ export class OceanDiveEngine extends EventEmitter {
     ], { ttlMs: 8000 })
     const preview = await this.actLines(['click 320 220', 'type "Hello from OceanDive Live"'], { source: 'demo' })
     return { ok: true, demo: true, preview }
+  }
+
+  /**
+   * 15-second choreographed commercial promo showcase for screen recording:
+   * Step 1: Guide mode visual annotations (circle + arrow + step badge + caption)
+   * Step 2: Dry-run semantic highlight without touching OS mouse/keyboard
+   * Step 3: Trigger real Hard Local Safety Gate confirmation on a risky action ("Send Email")
+   */
+  async runShowcaseSequence() {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+    this.safety.resume()
+    this.setMode('guide')
+    this.emit('input_transcript', '帮我在屏幕上标出关键按钮，然后测试发送前的本地安全拦截')
+    this.bridge.sendHUD({ op: 'status', mode: 'guide', text: 'Listening · Analyzing screen via AX Tree…', aiActive: false })
+    await sleep(900)
+
+    this.emit('output_transcript', 'Step 1 · Guide 模式：不点击鼠标，直接在桌面画圈 + 箭头 + 步骤引导。')
+    await this.drawLines([
+      'step 1 560 260 "1. Semantic target resolved via macOS AX / Win UIA"',
+      'circle 560 260 36',
+      'arrow 360 180 530 245',
+      'answer "OceanDive · Reuses Antigravity & DSH subscriptions (0 API key)"',
+    ], { ttlMs: 5200 })
+    await sleep(3600)
+
+    this.setMode('dry-run')
+    this.emit('output_transcript', 'Step 2 · Dry-run 演练：1ms 本地快路径 + 安全高亮预览，零误触。')
+    this.bridge.sendHUD({ op: 'status', mode: 'dry-run', text: 'Dry-run · Highlighting target (0 clicks)', aiActive: false })
+    await this.drawLines([
+      'step 2 760 340 "2. Dry-run preview — safe non-clicking highlight"',
+      'circle 760 340 32',
+      'arrow 580 275 732 330',
+    ], { ttlMs: 4200 })
+    await sleep(2800)
+
+    this.emit('output_transcript', 'Step 3 · 硬安全闸门：检测到高风险「发送邮件」，强制本地弹窗拦截！')
+    this.bridge.sendHUD({ op: 'status', mode: 'drive', text: 'Safety Gate · Waiting for local confirmation…', aiActive: false })
+    // Trigger a real local safety confirmation (user can click Confirm / Cancel in HUD or Studio!)
+    const gateOutcome = await this.actLines(['click @"Send Email"'], { source: 'showcase' })
+    this.emit('output_transcript', gateOutcome.ok ? '已本地确认放行。' : '已安全拦截并取消发送 · 0 误发风险（双击 Esc 随时急停）。')
+    this.bridge.sendHUD({ op: 'status', mode: this.mode, text: gateOutcome.ok ? 'Confirmed locally' : 'Blocked safely · 0 accidental sends', aiActive: false })
+    return { ok: true, showcase: true, gateOutcome }
   }
 
   /** Optional native macOS speech feedback (`say`) when voice synthesis isn't coming from Gemini Live. */

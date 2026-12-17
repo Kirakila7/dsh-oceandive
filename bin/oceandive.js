@@ -121,12 +121,13 @@ async function main() {
   if (cmd === 'studio' || cmd === 'live' || cmd === 'demo') {
     const port = Number(flagValue(args, '--port', '4920')) || 0
     const mode = cmd === 'demo' ? 'demo' : flagValue(args, '--mode', 'dry-run')
+    const recordVisible = args.includes('--record-visible')
     const studio = new OceanDiveStudioServer(engine, { port })
     const started = await studio.start()
-    process.stdout.write(`OceanDive Live Studio running at ${started.url}\n`)
-    if (cmd === 'demo') {
-      await engine.startLive({ mode: 'demo', withHUD: !args.includes('--no-hud') })
-      await engine.runDemoScript('OceanDive interactive demo')
+    process.stdout.write(`OceanDive Live Studio running at ${started.url}${recordVisible ? ' (HUD record-visible ON)' : ''}\n`)
+    if (cmd === 'demo' || recordVisible) {
+      await engine.startLive({ mode, withHUD: !args.includes('--no-hud'), recordVisible })
+      if (cmd === 'demo') await engine.runDemoScript('OceanDive interactive demo')
     }
     if (!args.includes('--no-open')) {
       openBrowser(started.url)

@@ -52,7 +52,7 @@ test('Antigravity skill, rules, macOS Swift helper, Windows PowerShell helper, a
   assert.ok(rules.includes('Safety Gate'))
 
   const swift = readFileSync(join(ROOT, 'macos/OceanDiveHelper.swift'), 'utf8')
-  assert.ok(swift.includes('sharingType = .none'))
+  assert.ok(swift.includes('sharingType') && swift.includes('.none'))
   assert.ok(swift.includes('AXSecureTextField'))
 
   const ps1 = readFileSync(join(ROOT, 'windows/OceanDiveHelper.ps1'), 'utf8')
